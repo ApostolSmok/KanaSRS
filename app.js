@@ -345,8 +345,9 @@ function showNextCard() {
         feedbackElement.textContent = translations[currentLang].feedbackDone;
         manualContainer.style.display = "none";
         quizContainer.style.display = "none";
+        learningContainer.style.display = "none";
         return;
-    }
+}
 
     currentCard = dueCards[Math.floor(Math.random() * dueCards.length)];
     charElement.textContent = currentCard.char;
@@ -387,7 +388,12 @@ function setupQuiz() {
     }
 
     // do right answer in random position 
-    options.sort(() => Math.random() - 0.5);
+    for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = options[i];
+        options[i] = options[j];
+        options[j] = temp;
+    }
 
     quizButtons.forEach((btn, index) => {
         btn.disabled = false;
@@ -536,11 +542,12 @@ function handleIncorrect(showText = true) {
 
 function checkManualAnswer() {
     const userAnswer = answerInput.value.trim().toLowerCase();
-    const isCorrect = 
-    (userAnswer === currentCard.romaji) || 
-    (currentCard.meaning && userAnswer === currentCard.meaning) || 
-    (currentCard.kunyomi && userAnswer === currentCard.kunyomi) || 
-    (currentCard.onyomi && userAnswer === currentCard.onyomi);    
+    const isCorrect =
+        (userAnswer === currentCard.romaji) ||
+        (currentCard.alt && currentCard.alt.includes(userAnswer)) ||
+        (currentCard.meaning && userAnswer === currentCard.meaning) ||
+        (currentCard.kunyomi && userAnswer === currentCard.kunyomi) ||
+        (currentCard.onyomi && userAnswer === currentCard.onyomi);    
     
     answerInput.disabled = true;
     checkBtn.disabled = true;
@@ -553,8 +560,10 @@ function checkManualAnswer() {
 }
 
 checkBtn.addEventListener("click", checkManualAnswer);
-answerInput.addEventListener("keypress", function(event) {
-    if (event.key === "Enter") checkManualAnswer();
+answerInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !checkBtn.disabled) {
+        checkManualAnswer();
+    }
 });
 
 // table with all gojuon symbols
