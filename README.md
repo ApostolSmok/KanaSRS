@@ -43,7 +43,7 @@ Because this project uses ES6 modules (`import` / `export`), opening `index.html
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
+   git clone https://github.com/ApostolSmok/KanaSRS.git
    ```
 2. Open the project folder in VS Code.
 3. Install and run the **Live Server** extension (right-click `index.html` and select **Open with Live Server**).
